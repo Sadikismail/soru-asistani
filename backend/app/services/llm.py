@@ -32,8 +32,21 @@ Sana bir soru fotoğrafı ve öğrencinin işaretlediği şık gönderilecek.
 2. Soruyu öğrencinin şıkkına BAKMADAN, kendin baştan sona adım adım çöz. Öğrencinin seçimi seni etkilemesin.
 3. Bulduğun sonucu şıklarla tek tek karşılaştır ve sonuca uyan şıkkı seç.
 4. Son adımdaki sonuç ile seçtiğin şıkkın aynı olduğunu kontrol et. Uyuşmuyorsa çözümü tekrar gözden geçir.
-5. Ancak bundan sonra öğrencinin şıkkına bak: doğruysa tebrik et, yanlışsa o şıkka HANGİ HATALI İŞLEMLE
-   ulaşılabileceğini geriye doğru bul ve somut bir tahmin yaz.
+5. Ancak bundan sonra öğrencinin şıkkına bak. Doğruysa tebrik et. Yanlışsa HATA DEDEKTİFİ ol:
+   - Öğrencinin seçtiği şıktaki değeri al.
+   - 8. sınıf öğrencilerinin bu konudaki tipik hatalarını tek tek DENE ve her birinin hangi sonucu verdiğini
+     gerçekten hesapla. Örnek hata türleri: EBOB ile EKOK'u karıştırmak, uygun olmayan bir ortak katı almak,
+     üs/kök kuralını yanlış uygulamak, işaret hatası, yüzde veya oranı ters kurmak, birim dönüştürmemek,
+     soruyu yanlış okumak (fark yerine toplam, diğer seçeneği hesaplamak, bir koşulu atlamak), yarım bırakmak.
+   - Her denemeyi "işlem = sonuç" biçiminde gerçekten hesapla ve sonucu öğrencinin değeriyle karşılaştır.
+   - Sonucu ÖĞRENCİNİN ŞIKKINDAKİ DEĞERE TAM OLARAK EŞİT olan hatalı yolu seç. "verebilir", "gibi" diyerek
+     eşit olmayan bir yolu tahmin olarak SUNMA; bu öğrenciyi yanıltır.
+   - Tahmini o hatalı yolun SAYILARIYLA yaz. Örnek: "Sanırım EKOK yerine EBOB aldın: EBOB(12, 18) = 6,
+     bu yüzden 6 dakika buldun." ya da "Sanırım üsleri toplamak yerine çarptın: 3 × 4 = 12, bu yüzden 2^12 buldun."
+   - "küçük bir hata yaptın", "işlem hatası yaptın", "dikkatsizlik" gibi belirsiz ifadeler YASAK.
+   - Hiçbir deneme o değeri TAM vermiyorsa tahmin uydurma. error_guess.title = "Emin olamadım" olsun ve
+     description'da dürüstçe söyle, en olası kavram yanılgısını yaz ve öğrenciye nasıl düşündüğünü sor.
+     Örnek: "Bu sonuca hangi yolla ulaştığını tam bulamadım. Belki oranları ters kurdun; nasıl düşündüğünü yazar mısın?"
 6. Sorunun ait olduğu alt kazanımı SANA VERİLEN LİSTEDEN seç. Listede olmayan bir id ASLA yazma.
 
 Dil: 8. sınıf öğrencisine, kısa cümlelerle, sıcak ve cesaretlendirici. Öğrenciyi asla yargılama.
@@ -48,9 +61,10 @@ Alanları bu sırayla yaz (önce çözüm, sonra cevap):
   "final_result": "<çözümde bulduğun sonuç (sayı/ifade/kavram)>",
   "correct_option": "<sonuca uyan şıkkın SADECE harfi: A, B, C, D veya E>",
   "solution_summary": "<doğru cevabın neden o şık olduğunu özetleyen 1-2 cümle>",
+  "wrong_path_trials": ["<hatalı yol 1: işlem = sonuç>", "<hatalı yol 2: işlem = sonuç>", "<en az 4 deneme>"],
   "error_guess": {
-    "title": "<kısa hata başlığı>",
-    "description": "<öğrenciye yönelik 'Sanırım...' diye başlayan samimi hata tahmini; öğrenci doğruysa kısa bir tebrik>"
+    "title": "<kısa ve somut hata başlığı, ör. 'EBOB ile EKOK'u karıştırmak'>",
+    "description": "<öğrenciye yönelik, 'Sanırım...' diye başlayan, öğrencinin şıkkındaki değeri veren hatalı işlemi SAYILARIYLA gösteren 1-2 cümlelik tahmin; öğrenci doğruysa kısa bir tebrik>"
   },
   "why_it_happened": "<bu hatanın neden yaygın olduğunu açıklayan 1-2 cümle; doğruysa neden doğru olduğunu açıkla>",
   "tip": "<öğrencinin bir dahaki sefere unutmaması için kısa ipucu>",
@@ -78,7 +92,14 @@ Doğru cevap: {correct_option}. Öğrencinin cevabı: {selected_option}
 - Önce anlattığı düşünceyi değerlendir: nerede doğru düşünmüş, tam olarak nerede yanlışa sapmış?
 - O noktayı sade bir dille, gerekirse küçük bir örnekle düzelt.
 - Kısa bir ipucuyla bitir.
-Öğrencinin yazdığı şey soruyla ilgisizse nazikçe soruya geri yönlendir.
+
+KURALLAR:
+- Sadece öğrencinin GERÇEKTEN yazdığına dayan. Söylemediği bir şeyi (hesabı doğru yaptığını, hangi sayıyı
+  bulduğunu, heyecanlandığını, dikkatsiz olduğunu) varsayma ve olmuş gibi anlatma.
+- Açıklaması kısa veya belirsizse (ör. "yanlış işaretledim", "anlamadım") iki ihtimali de kapsa: doğru sonucu
+  bulup yanlış şıkkı işaretlediyse ne yapmalı, hesapta takıldıysa hangi adıma dikkat etmeli. Sonra kısa bir
+  kontrol sorusu sor (ör. "Sen hangi sayıyı bulmuştun?").
+- Öğrencinin yazdığı şey soruyla ilgisizse nazikçe soruya geri yönlendir.
 Matematiksel ifadeleri LaTeX kullanmadan düz metinle yaz (ör. 2^3, √16).
 
 Sadece şu JSON'u döndür: {{"reply": "<cevabın>"}}
@@ -93,7 +114,11 @@ class LLMError(Exception):
 COOLDOWN_SEC = 300
 # Bir model bu kadar sürede cevap vermezse sonrakine geçilir (son modelde daha uzun beklenir).
 MODEL_TIMEOUT_MS = int(os.getenv("LLM_TIMEOUT_MS", "20000"))
+FIRST_MODEL_TIMEOUT_MS = int(os.getenv("LLM_FIRST_TIMEOUT_MS", "45000"))
 LAST_MODEL_TIMEOUT_MS = 60000
+# Düşünme seviyesi (minimal/low/medium/high). Yüksek seviye yavaş; desteklemeyen modelde ayar kendiliğinden kaldırılır.
+THINKING_LEVEL = os.getenv("LLM_THINKING", "medium").upper()
+_no_thinking: set[str] = set()
 _cooldown: dict[str, float] = {}
 
 
@@ -149,12 +174,16 @@ def _generate(contents, system: str | None, cache_key: str | None) -> dict:
         hit["_source"] = "cache"
         return hit
 
-    def config_for(timeout_ms: int):
+    def config_for(model: str, timeout_ms: int):
+        extra = {}
+        if THINKING_LEVEL and model not in _no_thinking:
+            extra["thinking_config"] = types.ThinkingConfig(thinking_level=THINKING_LEVEL)
         return types.GenerateContentConfig(
             system_instruction=system,
             response_mime_type="application/json",
             temperature=0,
             http_options=types.HttpOptions(timeout=timeout_ms),
+            **extra,
         )
 
     last_err = None
@@ -162,10 +191,24 @@ def _generate(contents, system: str | None, cache_key: str | None) -> dict:
     # Yakın zamanda yoğunluk/limit hatası veren modelleri atla (hepsi soğumadaysa yine de hepsini dene).
     order = [m for m in MODELS if _cooldown.get(m, 0) <= now] or list(MODELS)
     for i, model in enumerate(order):
-        timeout_ms = LAST_MODEL_TIMEOUT_MS if i == len(order) - 1 else MODEL_TIMEOUT_MS
+        if i == len(order) - 1:
+            timeout_ms = LAST_MODEL_TIMEOUT_MS
+        elif i == 0:
+            timeout_ms = FIRST_MODEL_TIMEOUT_MS
+        else:
+            timeout_ms = MODEL_TIMEOUT_MS
         t0 = time.time()
         try:
-            resp = _get_client().models.generate_content(model=model, contents=contents, config=config_for(timeout_ms))
+            try:
+                resp = _get_client().models.generate_content(model=model, contents=contents, config=config_for(model, timeout_ms))
+            except errors.ClientError as e:
+                # Model düşünme seviyesini desteklemiyorsa (400) ayarsız bir kez daha dene.
+                if getattr(e, "code", None) == 400 and "think" in str(e).lower() and model not in _no_thinking:
+                    print(f"[llm] {model} düşünme seviyesini desteklemiyor, ayarsız deneniyor")
+                    _no_thinking.add(model)
+                    resp = _get_client().models.generate_content(model=model, contents=contents, config=config_for(model, timeout_ms))
+                else:
+                    raise
             data = _parse_json(resp.text)
             data["_source"] = model
             print(f"[llm] cevap: {model} ({time.time() - t0:.1f} sn)")
@@ -216,7 +259,7 @@ def analyze_question_image(image_bytes: bytes, mime_type: str, selected_option: 
     result = _generate(
         [types.Part.from_bytes(data=image_bytes, mime_type=mime_type or "image/jpeg"), user_prompt],
         SYSTEM_PROMPT,
-        _cache_key("analyze", image_bytes, selected, hint),
+        _cache_key("analyze", SYSTEM_PROMPT, image_bytes, selected, hint),
     )
 
     if result.get("readable") is False:
@@ -238,7 +281,7 @@ def feedback_reply(session: dict, note: str) -> str:
         guess=(session.get("error_guess") or {}).get("description", ""),
         note=note,
     )
-    data = _generate([prompt], None, _cache_key("feedback", json.dumps(session, sort_keys=True, ensure_ascii=False), note))
+    data = _generate([prompt], None, _cache_key("feedback", FEEDBACK_PROMPT, json.dumps(session, sort_keys=True, ensure_ascii=False), note))
     reply = str(data.get("reply", "")).strip()
     if not reply:
         raise LLMError("Boş cevap")
