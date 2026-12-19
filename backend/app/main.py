@@ -1,12 +1,15 @@
 import os
-from fastapi import FastAPI, File, Form, UploadFile
+import uuid
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from dotenv import load_dotenv
 
 load_dotenv()
 
-app = FastAPI(title="Soru Asistanı API")
+from app.services.llm import analyze_question_image
+
+app = FastAPI(title="Pusula Soru Asistanı API")
 
 origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(",")
 
@@ -35,40 +38,42 @@ async def analyze_question(
     image: UploadFile = File(...),
     selected_option: str = Form(...),
 ):
-    # Geçici örnek yanıt (bir sonraki adımda gerçek LLM bağlanacak)
+    image_bytes = await image.read()
+    if not image_bytes:
+        raise HTTPException(status_code=400, detail="Görsel dosyası boş.")
+
+    try:
+        ai_result = analyze_question_image(
+            image_bytes=image_bytes,
+            mime_type=image.content_type or "image/jpeg",
+            selected_option=selected_option,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Analiz hatası: {exc}")
+
     return {
-        "question_id": "q-001",
+        "question_id": f"q-{uuid.uuid4().hex[:8]}",
         "selected_option": selected_option.upper(),
-        "correct_option": "C",
-        "is_correct": selected_option.upper() == "C",
-        "steps": [
-            "1. Adım: Verilenleri ve isteneni belirle.",
-            "2. Adım: Denklemde işaret dönüşümüne dikkat et.",
-            "3. Adım: Sadeleştirme sonrası sonuç C şıkkı çıkar.",
-        ],
-        "error_guess": {
-            "title": "İşaret hatası",
-            "description": "Parantezi açarken eksi işaretini ikinci terime dağıtmamış olabilirsin.",
-        },
-        "subtopic": {
-            "subject": "Matematik",
-            "grade": 8,
-            "code": "M.8.2.2",
-            "name": "Doğrusal Denklemler",
-        },
-        "youtube_video": {
-            "video_id": "ORNEK_VIDEO_ID",
-            "title": "8. Sınıf Doğrusal Denklemler Soru Çözümü",
-        },
+        "question_text": ai_result.get("question_text", ""),
+        "correct_option": ai_result.get("correct_option", ""),
+        "is_correct": ai_result.get("is_correct", False),
+        "steps": ai_result.get("steps", []),
+        "solution_summary": ai_result.get("solution_summary", ""),
+        "error_guess": ai_result.get("error_guess", {"title": "", "description": ""}),
+        "why_it_happened": ai_result.get("why_it_happened", ""),
+        "tip": ai_result.get("tip", ""),
+        "subtopic": ai_result.get("subtopic", {}),
+        "youtube_search_query": ai_result.get("youtube_search_query", ""),
+        "youtube_video": None,  # Bir sonraki adımda YouTube API bağlanacak
     }
 
 
 @app.post("/api/feedback")
 def submit_feedback(payload: FeedbackRequest):
     if payload.guess_correct:
-        reply = "Hata tespitini doğruladığın için teşekkürler! Bu konuya odaklanabiliriz."
+        reply = "Harika, hatayı doğru yakalamışız! İstersen alt kazanım videosuna göz atabilirsin."
     else:
-        reply = f"Teşekkürler, notun alındı: '{payload.user_note}'. Açıklamayı buna göre güncelleyebiliriz."
+        reply = f"Geri bildirimin alındı: '{payload.user_note}'. Açıklamayı buna göre geliştireceğiz."
 
     return {
         "status": "ok",
