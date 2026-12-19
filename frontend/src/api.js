@@ -9,7 +9,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function post(path, options) {
   const res = await fetch(base + "/api/" + path, {
     method: "POST",
-    signal: AbortSignal.timeout(90000),
+    signal: AbortSignal.timeout(150000),
     ...options,
   });
   if (!res.ok) throw new Error(String(res.status));

@@ -1,0 +1,370 @@
+[
+  {
+    "id": "M01-1",
+    "ders": "Matematik",
+    "unite": "Çarpanlar ve Katlar",
+    "ad": "Pozitif tam sayıların çarpanları ve asal çarpanlara ayırma",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M01-2",
+    "ders": "Matematik",
+    "unite": "Çarpanlar ve Katlar",
+    "ad": "EBOB ve EKOK, problemleri",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M01-3",
+    "ders": "Matematik",
+    "unite": "Çarpanlar ve Katlar",
+    "ad": "Aralarında asal sayılar",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M02-1",
+    "ders": "Matematik",
+    "unite": "Üslü İfadeler",
+    "ad": "Tam sayıların tam sayı kuvvetleri",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M02-2",
+    "ders": "Matematik",
+    "unite": "Üslü İfadeler",
+    "ad": "Üslü ifadelerle ilgili temel kurallar (çarpma, bölme, üssün üssü)",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M02-3",
+    "ders": "Matematik",
+    "unite": "Üslü İfadeler",
+    "ad": "Sayıların 10'un kuvvetleri ile çözümlenmesi",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M02-4",
+    "ders": "Matematik",
+    "unite": "Üslü İfadeler",
+    "ad": "Bilimsel gösterim",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M03-1",
+    "ders": "Matematik",
+    "unite": "Kareköklü İfadeler",
+    "ad": "Tam kare sayılar ve karekök ilişkisi",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M03-2",
+    "ders": "Matematik",
+    "unite": "Kareköklü İfadeler",
+    "ad": "Karekökün yaklaşık değeri",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M03-3",
+    "ders": "Matematik",
+    "unite": "Kareköklü İfadeler",
+    "ad": "Kareköklü ifadelerde çarpma ve bölme",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M03-4",
+    "ders": "Matematik",
+    "unite": "Kareköklü İfadeler",
+    "ad": "Kareköklü ifadelerde toplama ve çıkarma",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M04-1",
+    "ders": "Matematik",
+    "unite": "Veri Analizi",
+    "ad": "Çizgi ve sütun grafiği yorumlama, dönüştürme",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M05-1",
+    "ders": "Matematik",
+    "unite": "Basit Olayların Olma Olasılığı",
+    "ad": "Olası durumlar ve olasılık hesaplama",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M06-1",
+    "ders": "Matematik",
+    "unite": "Cebirsel İfadeler ve Özdeşlikler",
+    "ad": "Cebirsel ifadelerde çarpma",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M06-2",
+    "ders": "Matematik",
+    "unite": "Cebirsel İfadeler ve Özdeşlikler",
+    "ad": "Özdeşlikler",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M06-3",
+    "ders": "Matematik",
+    "unite": "Cebirsel İfadeler ve Özdeşlikler",
+    "ad": "Çarpanlara ayırma",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M07-1",
+    "ders": "Matematik",
+    "unite": "Doğrusal Denklemler",
+    "ad": "Birinci dereceden bir bilinmeyenli denklemler",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M07-2",
+    "ders": "Matematik",
+    "unite": "Doğrusal Denklemler",
+    "ad": "Koordinat sistemi ve doğrusal ilişkiler",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M07-3",
+    "ders": "Matematik",
+    "unite": "Doğrusal Denklemler",
+    "ad": "Eğim",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M08-1",
+    "ders": "Matematik",
+    "unite": "Eşitsizlikler",
+    "ad": "Birinci dereceden bir bilinmeyenli eşitsizlikler",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M09-1",
+    "ders": "Matematik",
+    "unite": "Üçgenler",
+    "ad": "Üçgen eşitsizliği ve açı-kenar ilişkisi",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M09-2",
+    "ders": "Matematik",
+    "unite": "Üçgenler",
+    "ad": "Pisagor bağıntısı",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M10-1",
+    "ders": "Matematik",
+    "unite": "Eşlik ve Benzerlik",
+    "ad": "Eşlik ve benzerlik",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M11-1",
+    "ders": "Matematik",
+    "unite": "Dönüşüm Geometrisi",
+    "ad": "Öteleme ve yansıma",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M12-1",
+    "ders": "Matematik",
+    "unite": "Geometrik Cisimler",
+    "ad": "Prizmalar, dik dairesel silindir hacim ve alan",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "M12-2",
+    "ders": "Matematik",
+    "unite": "Geometrik Cisimler",
+    "ad": "Dik piramit ve dik koni",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F01-1",
+    "ders": "Fen",
+    "unite": "Mevsimler ve İklim",
+    "ad": "Mevsimlerin oluşumu",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F01-2",
+    "ders": "Fen",
+    "unite": "Mevsimler ve İklim",
+    "ad": "İklim ve hava olayları",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F02-1",
+    "ders": "Fen",
+    "unite": "DNA ve Genetik Kod",
+    "ad": "DNA ve genetik kod",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F02-2",
+    "ders": "Fen",
+    "unite": "DNA ve Genetik Kod",
+    "ad": "Kalıtım (çaprazlama)",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F02-3",
+    "ders": "Fen",
+    "unite": "DNA ve Genetik Kod",
+    "ad": "Mutasyon ve modifikasyon",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F02-4",
+    "ders": "Fen",
+    "unite": "DNA ve Genetik Kod",
+    "ad": "Adaptasyon ve evrim",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F02-5",
+    "ders": "Fen",
+    "unite": "DNA ve Genetik Kod",
+    "ad": "Biyoteknoloji",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F03-1",
+    "ders": "Fen",
+    "unite": "Basınç",
+    "ad": "Katı basıncı",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F03-2",
+    "ders": "Fen",
+    "unite": "Basınç",
+    "ad": "Sıvı ve gaz basıncı",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F04-1",
+    "ders": "Fen",
+    "unite": "Madde ve Endüstri",
+    "ad": "Periyodik sistem",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F04-2",
+    "ders": "Fen",
+    "unite": "Madde ve Endüstri",
+    "ad": "Fiziksel ve kimyasal değişimler",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F04-3",
+    "ders": "Fen",
+    "unite": "Madde ve Endüstri",
+    "ad": "Kimyasal tepkimeler",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F04-4",
+    "ders": "Fen",
+    "unite": "Madde ve Endüstri",
+    "ad": "Asitler ve bazlar",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F04-5",
+    "ders": "Fen",
+    "unite": "Madde ve Endüstri",
+    "ad": "Maddenin ısı ile etkileşimi",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F05-1",
+    "ders": "Fen",
+    "unite": "Basit Makineler",
+    "ad": "Kaldıraç, makara, eğik düzlem ve diğer basit makineler",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F06-1",
+    "ders": "Fen",
+    "unite": "Enerji Dönüşümleri ve Çevre Bilimi",
+    "ad": "Besin zinciri ve enerji akışı",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F06-2",
+    "ders": "Fen",
+    "unite": "Enerji Dönüşümleri ve Çevre Bilimi",
+    "ad": "Fotosentez ve solunum",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F06-3",
+    "ders": "Fen",
+    "unite": "Enerji Dönüşümleri ve Çevre Bilimi",
+    "ad": "Madde döngüleri ve çevre sorunları",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F07-1",
+    "ders": "Fen",
+    "unite": "Elektrik Yükleri ve Elektrik Enerjisi",
+    "ad": "Elektriklenme",
+    "meb_kodu": "",
+    "yedek_video": ""
+  },
+  {
+    "id": "F07-2",
+    "ders": "Fen",
+    "unite": "Elektrik Yükleri ve Elektrik Enerjisi",
+    "ad": "Elektrik enerjisinin dönüşümü",
+    "meb_kodu": "",
+    "yedek_video": ""
+  }
+]

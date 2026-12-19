@@ -13,3 +13,9 @@ frontend/dist/
 !.env.example
 !frontend/.env
 !frontend/.env.canli
+
+# Gemini önbelleği
+backend/cache/
+
+# Kişisel editör ayarları
+.vscode/
