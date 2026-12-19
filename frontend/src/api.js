@@ -53,12 +53,36 @@ export async function analyze(image, option) {
     };
   }
   const body = new FormData();
-  body.append("image", image);
+  body.append("image", await shrink(image));
   body.append("selected_option", option);
   return normalize(await post("analyze", { body }), option);
 }
 
-// Canlı yanıtı arayüzün beklediği biçime getirir; eksik alanlarda çökmez.
+// Büyük fotoğrafları gönderim öncesi küçültür (uzun kenar en fazla 1600 px).
+// Metin okunaklı kalır; yükleme ve modelin işlem süresi kısalır.
+// Herhangi bir sorunda orijinal dosya gönderilir.
+async function shrink(file, max = 1600) {
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    if (scale === 1 && file.size < 1.5e6) return file;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    bmp.close?.();
+    const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.88));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], "soru.jpg", { type: "image/jpeg" });
+  } catch {
+    return file;
+  }
+}
+
+// Canlı yanıtın arayüzün beklediği biçime getirir; eksik alanlarda çökmez.
 // Tek başına duran A–E harfini bulur ("C", "c)", "Doğru cevap: C" → C).
 const letter = (x) => {
   const t = String(x || "").trim();
