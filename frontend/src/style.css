@@ -1264,3 +1264,34 @@ p.success {
     font-size: 10px;
   }
 }
+
+/* ───────────── Sesli anlatım düğmesi ───────────── */
+.listen {
+  margin-left: auto;
+  min-height: 36px;
+  padding: 0 12px 0 10px;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.listen svg {
+  width: 17px;
+  height: 17px;
+}
+.listen:hover {
+  border-color: var(--blue);
+}
+.listen.on {
+  color: white;
+  background: var(--blue);
+}
+.listen.on svg {
+  color: white;
+  fill: currentColor;
+}

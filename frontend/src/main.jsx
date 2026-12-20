@@ -20,11 +20,14 @@ import {
   PlayCircle,
   Search,
   HeartHandshake,
+  Volume2,
+  Square,
 } from "lucide-react";
 import "@fontsource-variable/nunito-sans/index.css";
 import "@fontsource-variable/fredoka/index.css";
 import "./style.css";
 import { analyze, feedback, mock } from "./api";
+import { canSpeak, speak, stop, subscribe } from "./speech";
 
 const statuses = [
   "Soru okunuyor",
@@ -305,6 +308,24 @@ function Upload({ start, error, setError }) {
     </>
   );
 }
+// Sesli anlatım düğmesi: aynı anda tek kart okunur, tekrar basınca durur.
+function Listen({ id, text }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => subscribe((current) => setOn(current === id)), [id]);
+  if (!canSpeak || !text) return null;
+  return (
+    <button
+      type="button"
+      className={"listen" + (on ? " on" : "")}
+      aria-label={on ? "Okumayı durdur" : "Sesli dinle"}
+      onClick={() => (on ? stop() : speak(id, text))}
+    >
+      {on ? <Square /> : <Volume2 />}
+      <span>{on ? "Durdur" : "Dinle"}</span>
+    </button>
+  );
+}
+
 function Guess({ data }) {
   const [choice, set] = useState(""),
     [reply, respond] = useState(""),
@@ -329,6 +350,10 @@ function Guess({ data }) {
       <h2>
         <MessageCircleQuestion />
         Nerede takıldın?
+        <Listen
+          id="guess"
+          text={[data.error_guess.description, reply].filter(Boolean).join(" ")}
+        />
       </h2>
       {data.error_guess.title && (
         <span className="guess-title">{data.error_guess.title}</span>
@@ -475,6 +500,7 @@ function Result({ data: d, reset }) {
   const t = d.subtopic,
     v = d.youtube_video?.video_id,
     correct = d.selected_option === d.correct_option;
+  useEffect(() => () => stop(), []);
   return (
     <div className="result">
       <div className="result-head">
@@ -518,6 +544,7 @@ function Result({ data: d, reset }) {
             <h2>
               <BookOpen />
               Soru
+              <Listen id="question" text={d.question_text} />
             </h2>
             <p className="question">
               {d.question_text.replace(/\s+(?=[A-D]\))/g, "\n")}
@@ -527,6 +554,13 @@ function Result({ data: d, reset }) {
             <h2>
               <ListChecks />
               Adım adım çözüm
+              <Listen
+                id="steps"
+                text={[
+                  ...d.steps.map((s, i) => `${i + 1}. adım. ${s}`),
+                  d.solution_summary,
+                ].join(" ")}
+              />
             </h2>
             <ol className="steps">
               {d.steps.map((s, i) => (
@@ -548,6 +582,12 @@ function Result({ data: d, reset }) {
             <h2>
               <Lightbulb />
               {correct ? "Neden doğru?" : "Neden böyle oldu?"}
+              <Listen
+                id="why"
+                text={[d.why_it_happened, d.tip && "İpucu. " + d.tip]
+                  .filter(Boolean)
+                  .join(" ")}
+              />
             </h2>
             <p>{d.why_it_happened}</p>
             <div className="info mt-4">
