@@ -104,7 +104,7 @@ http://localhost:5173 adresini açın. Aynı ağdaki telefon veya tablette termi
 | Değişken | Açıklama | Örnek |
 |---|---|---|
 | `LLM_API_KEY` | Gemini API anahtarı | `AIza…` |
-| `LLM_MODELS` | Sırayla denenecek modeller | `gemini-3.5-flash-lite,gemini-3.8-flash,gemini-4-hydrogen` |
+| `LLM_MODELS` | Sırayla denenecek modeller | `gemini-3.5-flash-lite,gemini-3.8-flash` |
 | `YOUTUBE_API_KEY` | YouTube Data API v3 anahtarı (isteğe bağlı) | `AIza…` |
 | `ALLOWED_ORIGINS` | İzin verilen arayüz adresleri (virgülle) | `https://….vercel.app,http://localhost:5173` |
 | `MOCK_MODE` | `true` ise Gemini'ye gitmez | `false` |
@@ -216,7 +216,7 @@ Many 8th-grade students preparing for Turkey's high-school entrance exam (LGS) c
 flowchart LR
     U["📱 Tablet / phone<br/>React PWA (Vite)"] <-->|HTTPS / JSON| B["⚙️ FastAPI backend<br/>/api/analyze · /api/feedback"]
     B --> C["🗄️ Cache<br/>same photo + option"]
-    B --> G["🤖 Gemini (in order)<br/>3.5 Flash-Lite → 3.8 Flash → 4 Hydrogen"]
+    B --> G["🤖 Gemini (in order)<br/>3.5 Flash-Lite → 3.8 Flash "]
     B --> K["📚 Learning outcomes<br/>46 entries (JSON)"]
     B --> Y["🎬 YouTube Data API v3"]
 ```
