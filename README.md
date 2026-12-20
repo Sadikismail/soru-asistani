@@ -54,7 +54,7 @@ LGS'ye hazırlanan 8. sınıf öğrencilerinin önemli bir kısmı özel ders, d
 flowchart LR
     U["📱 Tablet / telefon<br/>React PWA (Vite)"] <-->|HTTPS / JSON| B["⚙️ FastAPI backend<br/>/api/analyze · /api/feedback"]
     B --> C["🗄️ Önbellek<br/>aynı foto + şık"]
-    B --> G["🤖 Gemini (sırayla)<br/>3.5 Flash-Lite → 3.8 Flash → 4 Hydrogen"]
+    B --> G["🤖 Gemini (sırayla)<br/>3.5 Flash-Lite → 3.8 Flash"]
     B --> K["📚 Kazanım listesi<br/>46 alt kazanım (JSON)"]
     B --> Y["🎬 YouTube Data API v3"]
 ```
