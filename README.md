@@ -264,7 +264,7 @@ Open http://localhost:5173. On a phone or tablet on the same network, use the `N
 | Variable | Description | Example |
 |---|---|---|
 | `LLM_API_KEY` | Gemini API key | `AIza…` |
-| `LLM_MODELS` | Models to try, in order | `gemini-3.5-flash-lite,gemini-3.8-flash,gemini-4-hydrogen` |
+| `LLM_MODELS` | Models to try, in order | `gemini-3.5-flash-lite,gemini-3.8-flash` |
 | `YOUTUBE_API_KEY` | YouTube Data API v3 key (optional) | `AIza…` |
 | `ALLOWED_ORIGINS` | Allowed frontend origins (comma-separated) | `https://….vercel.app,http://localhost:5173` |
 | `MOCK_MODE` | `true` skips Gemini entirely | `false` |
