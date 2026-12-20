@@ -6,14 +6,63 @@ const base = (import.meta.env.VITE_API_URL || "").replace(
 export const mock = import.meta.env.VITE_USE_MOCK === "true";
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Sunucunun gönderdiği açıklamayı taşıyan hata: arayüz öğrenciye anlamlı mesaj gösterir.
+export class ApiError extends Error {
+  constructor(status, detail) {
+    super(detail || String(status));
+    this.status = status;
+    this.detail = detail || "";
+  }
+}
+
 async function post(path, options) {
-  const res = await fetch(base + "/api/" + path, {
-    method: "POST",
-    signal: AbortSignal.timeout(150000),
-    ...options,
-  });
-  if (!res.ok) throw new Error(String(res.status));
+  let res;
+  try {
+    res = await fetch(base + "/api/" + path, {
+      method: "POST",
+      signal: AbortSignal.timeout(150000),
+      ...options,
+    });
+  } catch (e) {
+    throw new ApiError(e?.name === "TimeoutError" ? "timeout" : "network");
+  }
+  if (!res.ok) {
+    let detail = "";
+    try {
+      const j = await res.json();
+      detail = typeof j.detail === "string" ? j.detail : "";
+    } catch {}
+    throw new ApiError(res.status, detail);
+  }
   return res.json();
+}
+
+// Öğrenciye gösterilecek hata metni (teknik ayrıntı olmadan).
+export function errorMessage(e) {
+  const s = e?.status;
+  if (s === 422)
+    return (
+      (e.detail || "Soru okunamadı.") +
+      " Sorunun ve şıkların tamamı görünecek şekilde, ışıklı bir yerde yeniden çek."
+    );
+  if (s === 413) return "Fotoğraf çok büyük. Daha küçük bir görsel seç.";
+  if (s === 400) return e.detail || "Gönderilen bilgi eksik. Şıkkını seçip tekrar dene.";
+  if (s === 503 || s === 429)
+    return "Yapay zekâ şu an çok yoğun. Birkaç saniye bekleyip tekrar dene.";
+  if (s === "timeout")
+    return "Yanıt çok uzun sürdü. Sunucu uyanıyor olabilir, bir kez daha dene.";
+  if (s === "network")
+    return "Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.";
+  return "Analiz tamamlanamadı. Birkaç saniye sonra tekrar dene.";
+}
+
+// Ücretsiz sunucu uykudaysa uyandırır: sayfa açılınca sessizce çağrılır,
+// böylece öğrenci fotoğraf çekerken sunucu hazır hale gelir.
+export function warmUp() {
+  if (mock) return;
+  try {
+    fetch(base + "/health", { cache: "no-store" }).catch(() => {});
+  } catch {}
 }
 export async function analyze(image, option) {
   if (mock) {
@@ -82,6 +131,31 @@ async function shrink(file, max = 1600) {
   }
 }
 
+// Modelin bazen kullandığı LaTeX gösterimini düz metne çevirir ($\\frac{3}{4}$ → 3/4).
+const SUPS = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "-": "⁻" };
+export function plain(text) {
+  let t = String(text ?? "");
+  if (!/[\\$]/.test(t)) return t;
+  t = t.replace(/\\(text|mathrm|mathbf)\s*\{([^{}]*)\}/g, "$2");
+  for (let i = 0; i < 3; i++)
+    t = t.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "$1/$2");
+  t = t
+    .replace(/\\sqrt\s*\{([^{}]*)\}/g, "√($1)")
+    .replace(/\^\{?(-?\d+)\}?/g, (_, d) => [...d].map((c) => SUPS[c] || c).join(""))
+    .replace(/\\(cdot|times)/g, (_, k) => (k === "cdot" ? "·" : "×"))
+    .replace(/\\div/g, "÷")
+    .replace(/\\(leq?|le)\b/g, "≤")
+    .replace(/\\(geq?|ge)\b/g, "≥")
+    .replace(/\\neq?\b/g, "≠")
+    .replace(/\\pi\b/g, "π")
+    .replace(/\\(left|right|,|;|!|quad)/g, "")
+    .replace(/\$+/g, "")
+    .replace(/[{}]/g, "")
+    .replace(/\\/g, "")
+    .replace(/[ \t]{2,}/g, " ");
+  return t.trim();
+}
+
 // Canlı yanıtın arayüzün beklediği biçime getirir; eksik alanlarda çökmez.
 // Tek başına duran A–E harfini bulur ("C", "c)", "Doğru cevap: C" → C).
 const letter = (x) => {
@@ -102,14 +176,18 @@ function normalize(data, option) {
   const g = data.error_guess;
   return {
     ...data,
+    question_text: plain(data.question_text),
+    solution_summary: plain(data.solution_summary),
+    why_it_happened: plain(data.why_it_happened),
+    tip: plain(data.tip),
     selected_option: letter(data.selected_option) || option,
     correct_option: letter(data.correct_option),
     steps: data.steps
-      .map((s) => String(s).replace(/^\s*\d+\s*[.)-]\s*(adım\s*[:.-]?\s*)?/i, ""))
+      .map((s) => plain(s).replace(/^\s*\d+\s*[.)-]\s*(adım\s*[:.-]?\s*)?/i, ""))
       .filter(Boolean),
     error_guess:
       g && typeof g === "object" && g.description
-        ? { title: g.title || "", description: g.description }
+        ? { title: plain(g.title || ""), description: plain(g.description) }
         : null,
     subtopic: {
       subject: t.subject || "Matematik",
@@ -134,5 +212,5 @@ export async function feedback(question_id, guess_correct, user_note = "") {
   });
   if (typeof reply !== "string" || !reply.trim())
     throw new Error("Empty reply");
-  return reply;
+  return plain(reply);
 }

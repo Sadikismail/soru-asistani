@@ -26,7 +26,7 @@ import {
 import "@fontsource-variable/nunito-sans/index.css";
 import "@fontsource-variable/fredoka/index.css";
 import "./style.css";
-import { analyze, feedback, mock } from "./api";
+import { analyze, feedback, mock, errorMessage, warmUp } from "./api";
 import { canSpeak, speak, stop, subscribe } from "./speech";
 
 const statuses = [
@@ -45,18 +45,29 @@ const tips = [
 ];
 function Loading() {
   const [index, set] = useState(0),
-    [tip, setTip] = useState(() => Math.floor(Math.random() * tips.length));
+    [tip, setTip] = useState(() => Math.floor(Math.random() * tips.length)),
+    [secs, setSecs] = useState(0);
   useEffect(() => {
-    const steps = setInterval(() => set((i) => Math.min(i + 1, 2)), 1350);
+    const t0 = Date.now();
+    // Aşamalar gerçek süreye yayılır; son aşama yanıt gelene kadar sürer.
+    const steps = setInterval(() => set((i) => Math.min(i + 1, 2)), 3500);
+    const clock = setInterval(() => setSecs(Math.floor((Date.now() - t0) / 1000)), 1000);
     const facts = setInterval(
       () => setTip((t) => (t + 1) % tips.length),
-      3800,
+      4500,
     );
     return () => {
       clearInterval(steps);
+      clearInterval(clock);
       clearInterval(facts);
     };
   }, []);
+  const note =
+    secs >= 45
+      ? "Neredeyse bitti. Yapay zekâ çözümünü son kez kontrol ediyor."
+      : secs >= 15
+        ? "Sunucu uyanıyor olabilir; ilk soru biraz daha uzun sürer."
+        : "Genellikle 10–20 saniye sürer.";
   return (
     <section className="card loading mt-10 text-center">
       <div className="scanner">
@@ -65,7 +76,10 @@ function Loading() {
       <h1 className="text-2xl" role="status">
         {statuses[index]}…
       </h1>
-      <p className="mb-6">Birkaç saniye sürebilir.</p>
+      <p className="mb-6 wait-note">
+        <span className="secs" aria-hidden="true">{secs} sn</span>
+        {note}
+      </p>
       <ol className="stages">
         {statuses.map((s, i) => (
           <li
@@ -238,9 +252,13 @@ function Upload({ start, error, setError }) {
               </div>
               <div>
                 <strong className="text-lg">
-                  Soru fotoğrafını buraya bırak
+                  <span className="only-mouse">Soru fotoğrafını buraya bırak</span>
+                  <span className="only-touch">Sorunun fotoğrafını ekle</span>
                 </strong>
-                <p className="text-sm mt-1">veya aşağıdan bir yöntem seç</p>
+                <p className="text-sm mt-1">
+                  <span className="only-mouse">veya aşağıdan bir yöntem seç</span>
+                  <span className="only-touch">Soru ve tüm şıklar görünsün</span>
+                </p>
               </div>
               <div className="grid grid-cols-2 gap-3 w-full max-w-[400px]">
                 <button
@@ -298,6 +316,15 @@ function Upload({ start, error, setError }) {
       >
         <Sparkles /> Soruyu Analiz Et
       </button>
+      {(!photo || !option) && (
+        <p className="next-hint" aria-live="polite">
+          {!photo && !option
+            ? "Önce sorunun fotoğrafını ekle, sonra işaretlediğin şıkkı seç."
+            : !photo
+              ? "Şimdi sorunun fotoğrafını ekle."
+              : "Şimdi işaretlediğin şıkkı seç."}
+        </p>
+      )}
       {mock && (
         <p className="text-center text-sm mt-4">
           Örnek mod · Yüklediğin görsel cihazında kalır.
@@ -350,6 +377,9 @@ function Guess({ data }) {
       <h2>
         <MessageCircleQuestion />
         Nerede takıldın?
+        <span className="detective">
+          <Search /> Hata dedektifi
+        </span>
         <Listen
           id="guess"
           text={[data.error_guess.description, reply].filter(Boolean).join(" ")}
@@ -537,6 +567,7 @@ function Result({ data: d, reset }) {
           )}
         </div>
       </section>
+      {!correct && d.error_guess?.description && <Guess data={d} />}
       <div className="result-grid">
         <div className="col">
           <section className="card">
@@ -576,7 +607,6 @@ function Result({ data: d, reset }) {
           </section>
         </div>
         <div className="col">
-          {!correct && d.error_guess?.description && <Guess data={d} />}
           <section className="card why">
             <h2>
               <Lightbulb />
@@ -611,14 +641,15 @@ function App() {
   useEffect(() => {
     if (screen !== "upload") window.scrollTo(0, 0);
   }, [screen]);
+  useEffect(() => warmUp(), []);
   async function start(file, option) {
     set("loading");
     setError("");
     try {
       save(await analyze(file, option));
       set("result");
-    } catch {
-      setError("Analiz tamamlanamadı. Bağlantını kontrol edip tekrar dene.");
+    } catch (e) {
+      setError(errorMessage(e));
       set("upload");
     }
   }
