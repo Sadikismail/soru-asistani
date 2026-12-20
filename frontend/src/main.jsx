@@ -464,7 +464,6 @@ function Outcome({ topic: t, video: v, query }) {
             {t.grade}. Sınıf · {t.subject}
           </small>
           <strong>{t.name}</strong>
-          {t.code && <code>{t.code}</code>}
         </div>
       </div>
       {valid ? (
